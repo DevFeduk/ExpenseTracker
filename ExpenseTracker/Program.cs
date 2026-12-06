@@ -39,7 +39,7 @@ while (StartProgramm)
             tracker.SaveJson();
             break;
         case "6":
-            tracker.AddExpense();
+            AddExpense();
             break;
         case "7":
             tracker.DeleteExpense();
@@ -57,3 +57,26 @@ while (StartProgramm)
     }
 }
 Console.WriteLine("Программа завершена.");
+
+void AddExpense()
+{
+    Console.WriteLine("\n--- Добавление нового расхода ---");
+    Console.Write("Введите сумму расхода: ");
+    string? amountInput = Console.ReadLine();
+
+    if (!decimal.TryParse(amountInput, out decimal amount) || amount <= 0)
+    {
+        Console.WriteLine("Ошибка: введите корректную положительную сумму.");
+        return;
+    }
+
+    Console.Write("Введите категорию: ");
+    string category = Console.ReadLine() ?? "";
+
+    Console.Write("Введите комментарий: ");
+    string comment = Console.ReadLine() ?? "";
+
+    var expense = tracker.AddExpense(amount, category, comment);
+    Console.WriteLine($"Расход '{expense.Comment}' на сумму {expense.Amount} успешно добавлен!");
+    tracker.SaveJson();
+}

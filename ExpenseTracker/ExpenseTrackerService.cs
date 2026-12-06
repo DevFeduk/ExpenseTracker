@@ -10,6 +10,11 @@ namespace ExpenseList
     {
         private readonly string _filePath = "expenses.json";
         private readonly List<Expense> _expenses;
+        public ExpenseTrackerService(IEnumerable<Expense> initialExpenses)
+        {
+            _expenses = new List<Expense>(initialExpenses);
+        }
+
         public ExpenseTrackerService()
         {
             //Проверяем, есть ли файл.
@@ -78,7 +83,7 @@ namespace ExpenseList
             }
         }
 
-        // --- ФИЛЬТР ПО КАТЕГОРИИ ---
+        // --- ФИЛЬТР ПО КАТЕГОРИИ --- 
         public void SearchByCategory()
         {
             Console.Write("\nВведите категорию расхода для поиска: ");
@@ -138,29 +143,15 @@ namespace ExpenseList
         }
 
         //--- Добавление нового расхода ---
-        public void AddExpense()
+        public Expense AddExpense(decimal amount, string category, string comment)
         {
-            Console.WriteLine("\n--- Добавление нового расхода ---");
-            Console.Write("Введите сумму расхода: ");
-            string amountInput = Console.ReadLine();
-
-            //превращаем строку в число. 
-            if (!decimal.TryParse(amountInput, out decimal amount) || amount <= 0) //Если строчку не удалось перевести в число ИЛИ введёное число меньше или равно 0 значит =>
+            if (amount <= 0)
             {
-                Console.WriteLine("Ошибка: введите корректную положительную сумму.");
-                return;
+                throw new ArgumentOutOfRangeException(nameof(amount), "Сумма расхода должна быть больше нуля.");
             }
-            Console.Write("Введите категорию: ");
-            string category = Console.ReadLine();
 
-            Console.Write("Введите комментарий: ");
-            string comment = Console.ReadLine();
-
-            //Вычисляем новый ID. 
             int newId = _expenses.Count == 0 ? 1 : _expenses.Max(e => e.Id) + 1;
-
-            //Создаем новый объект расхода
-            Expense newExpense = new Expense
+            var expense = new Expense
             {
                 Id = newId,
                 Amount = amount,
@@ -169,13 +160,8 @@ namespace ExpenseList
                 CreatedAt = DateTime.Now
             };
 
-            //Добавляем расход в список
-            _expenses.Add(newExpense);
-
-            Console.WriteLine($"Расход '{comment}' на сумму {amount} успешно добавлен!");
-
-            //Сразу сохраняем в файл, чтобы пользователь не забыл это сделать
-            SaveJson();
+            _expenses.Add(expense);
+            return expense;
         }
         //--- Удаление расхода из списка ---
         public void DeleteExpense()
@@ -268,29 +254,6 @@ namespace ExpenseList
             {
                 Console.WriteLine("Не похоже на Id. Изменение отменено.");
             }
-        }
-        public Expense CreateExpense(decimal amount, string category, string comment)
-        {
-            if (amount <= 0)
-            {
-                throw new ArgumentOutOfRangeException(
-                    nameof(amount),
-                    "Сумма расхода должна быть больше нуля.");
-            }
-
-            int newId = _expenses.Count == 0 ? 1 : _expenses.Max(e => e.Id) + 1;
-
-            var expense = new Expense
-            {
-                Id = newId,
-                Amount = amount,
-                Category = category,
-                Comment = comment,
-                CreatedAt = DateTime.Now
-            };
-
-            _expenses.Add(expense);
-            return expense;
         }
     }
 }
