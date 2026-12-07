@@ -22,5 +22,28 @@ namespace ExpenseTracker.Web.Controllers
             })
             .ToArray();
         }
+
+        private static  List <string> PENISS = 
+        [
+
+        ];
+
+        [HttpGet("GetPENIS")]
+        public IEnumerable<string> Get2()
+        {
+            return PENISS;
+        }
+
+        [HttpGet("GetDeletePENIS")]
+        public void Del()
+        {
+            PENISS.RemoveAt(PENISS.Count - 1);
+        }
+
+        [HttpGet("PostPENIS")]
+        public void Post()
+        {
+            PENISS.Add(Summaries[Random.Shared.Next(Summaries.Length)]);
+        }
     }
 }
