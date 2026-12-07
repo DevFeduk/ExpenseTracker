@@ -3,5 +3,6 @@
     <File Path="README.md" />
     <Project Path="xUnit_AddExpense/ExpenseTracker.Test.csproj" Id="ed004e4c-d682-465a-a878-8013c2d03487" />
   </Folder>
+  <Project Path="ExpenseTracker.Web/ExpenseTracker.Web.csproj" Id="aa230543-2ff0-4afa-b6eb-fe3941e2dff9" />
   <Project Path="ExpenseTracker/ExpenseTracker.csproj" />
 </Solution>
