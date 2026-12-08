@@ -22,8 +22,7 @@ namespace ExpenseTracker.Web.Controllers
             })
             .ToArray();
         }
-
-        private static  List <string> PENISS = 
+        private static List<string> PENISS =
         [
 
         ];

@@ -1,0 +1,15 @@
+@host = https://localhost:7098
+
+POST {{host}}/expenses
+Content-Type: application/json
+
+{
+  "amount": 150,
+  "category": "Транспорт",
+  "comment": "Автобус"
+}
+
+###
+
+GET {{host}}/expenses
+Accept: application/json

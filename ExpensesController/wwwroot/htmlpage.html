@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+
+<body>
+    <label>Сумма расхода</label>
+    <input id="amountInput" type="number">
+
+    <label>Категория</label>
+    <input id="categoryInput" type="text">
+
+    <label>Комментарий</label>
+    <input id="commentInput" type="text">
+
+    <button id="addExpenseButton">Добавить расход</button>
+
+    <script>
+                    const amountInput = document.getElementById("amountInput");
+                    const categoryInput = document.getElementById("categoryInput");
+                    const commentInput = document.getElementById("commentInput");
+                    const addExpenseButton = document.getElementById("addExpenseButton");
+
+                    addExpenseButton.addEventListener("click", function () {
+                        fetch("/expenses", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                amount: Number(amountInput.value),
+                                category: categoryInput.value,
+                                comment: commentInput.value
+                            })
+                        })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error("Не удалось добавить расход");
+                                }
+
+                                return response.json();
+                            })
+                            .then(expense => {
+                                alert("Расход добавлен. ID: " + expense.id);
+
+                                amountInput.value = "";
+                                categoryInput.value = "";
+                                commentInput.value = "";
+                            })
+                            .catch(error => {
+                                alert(error.message);
+                            });
+                    });
+    </script>
+</body>
+</html>

@@ -255,5 +255,9 @@ namespace ExpenseList
                 Console.WriteLine("Не похоже на Id. Изменение отменено.");
             }
         }
+        public IReadOnlyList<Expense> GetAllExpenses()
+        {
+            return _expenses;
+        }
     }
 }
