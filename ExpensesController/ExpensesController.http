@@ -10,6 +10,23 @@ Content-Type: application/json
 }
 
 ###
+POST {{host}}/expenses
+Content-Type: application/json
 
+{
+  "amount": 250,
+  "category": "Игры",
+  "comment": "Подписка"
+}
+
+###
+DELETE {{host}}/expenses/expenses.id
+Content-Type: application/json
+
+###
 GET {{host}}/expenses
 Accept: application/json
+
+###
+PUT {{host}}/expenses/expenses.id
+Content-Type: application/json

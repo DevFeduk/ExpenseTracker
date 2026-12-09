@@ -255,9 +255,45 @@ namespace ExpenseList
                 Console.WriteLine("Не похоже на Id. Изменение отменено.");
             }
         }
+        
+        //________________________________\\
+
+        //Для WEB
         public IReadOnlyList<Expense> GetAllExpenses()
         {
             return _expenses;
+        }
+        public bool DeleteExpense(int id)
+        {
+            var expense = _expenses.FirstOrDefault(e => e.Id == id);
+            if (expense is null)
+            {
+                return false;
+            }
+            _expenses.Remove(expense);
+            SaveJson();
+            return true;
+        }
+
+        public bool UpdateExpense(int id,
+            decimal amount,
+            string category,
+            string comment)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount), "Сумма расхода должна быть больше нуля.");
+            }
+            var expense = _expenses.FirstOrDefault(e => e.Id == id);
+                if (expense is null)
+                {
+                    return false;
+                }
+            expense.Amount = amount;
+            expense.Category = category;
+            expense.Comment = comment;
+            SaveJson();
+            return true;
         }
     }
 }

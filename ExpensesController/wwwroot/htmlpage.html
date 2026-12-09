@@ -3,56 +3,204 @@
 <head>
     <meta charset="utf-8" />
     <title></title>
+    <style>
+
+        .expense-form {
+            width: 400px;
+            margin: 40px auto;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+            .field label {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .field input {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 10px;
+            }
+
+        .button-row {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .expenses-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .expenses-table th,
+        .expenses-table td {
+            border: 1px solid #ff6a00;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .expense-form h2 {
+            font-size: 32px;
+        }
+    </style>
 </head>
 
-<body>
-    <label>Сумма расхода</label>
-    <input id="amountInput" type="number">
+<body style="background-color: #ffffff;">
+    <div class="expense-form">
+        <div class="button-row">
+            <h2>Введите данные</h2>
+        </div>
 
-    <label>Категория</label>
-    <input id="categoryInput" type="text">
+        <div class="field">
+            <label for="amountInput">Сумма расхода</label>
+            <input id="amountInput" type="number">
+        </div>
 
-    <label>Комментарий</label>
-    <input id="commentInput" type="text">
+        <div class="field">
+            <label for="categoryInput">Категория</label>
+            <input id="categoryInput" type="text">
+        </div>
 
-    <button id="addExpenseButton">Добавить расход</button>
+        <div class="field">
+            <label for="commentInput">Комментарий</label>
+            <input id="commentInput" type="text">
+        </div>
 
+        <div class="button-row">
+            <button id="addExpenseButton">Добавить расход</button>
+        </div>
+
+    </div>
+    <h2>Список расходов</h2>
+    <table class="expenses-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Сумма</th>
+                <th>Категория</th>
+                <th>Комментарий</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody id="expensesList"></tbody>
+    </table>
     <script>
-                    const amountInput = document.getElementById("amountInput");
-                    const categoryInput = document.getElementById("categoryInput");
-                    const commentInput = document.getElementById("commentInput");
-                    const addExpenseButton = document.getElementById("addExpenseButton");
-
-                    addExpenseButton.addEventListener("click", function () {
-                        fetch("/expenses", {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json"
-                            },
-                            body: JSON.stringify({
-                                amount: Number(amountInput.value),
-                                category: categoryInput.value,
-                                comment: commentInput.value
-                            })
+                const amountInput = document.getElementById("amountInput");
+                const categoryInput = document.getElementById("categoryInput");
+                const commentInput = document.getElementById("commentInput");
+                const addExpenseButton = document.getElementById("addExpenseButton");
+                let editingExpenseId = null;
+                addExpenseButton.addEventListener("click", function () {
+                    let url = "/expenses";
+                    let method = "POST";
+                    if (editingExpenseId !== null) {
+                        method = "PUT";
+                        url = "/expenses/" + editingExpenseId;
+                    }
+                    fetch(url, {
+                        method: method,
+                        headers: {
+                        "Content-Type": "application/json"
+                        },
+                    body: JSON.stringify({
+                        amount: Number(amountInput.value),
+                        category: categoryInput.value,
+                        comment: commentInput.value
                         })
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error("Не удалось добавить расход");
-                                }
-
-                                return response.json();
-                            })
-                            .then(expense => {
+                    })
+                    .then(response => {
+                    if (!response.ok)
+                    {
+                        throw new Error("Не удалось добавить расход");
+                    }
+                        if (method === "PUT") {
+                            return null;
+                    }
+                        return response.json();
+                    })
+                        .then(expense => {
+                            if (method === "PUT") {
+                                alert("Расход изменён");
+                            } else {
                                 alert("Расход добавлен. ID: " + expense.id);
+                            }
+                            editingExpenseId = null;
+                            addExpenseButton.textContent = "Добавить расход";
 
-                                amountInput.value = "";
-                                categoryInput.value = "";
-                                commentInput.value = "";
-                            })
-                            .catch(error => {
-                                alert(error.message);
-                            });
+                        amountInput.value = "";
+                        categoryInput.value = "";
+                        commentInput.value = "";
+                        loadExpenses();
+                    })
+                        .catch(error => {
+                        alert(error.message);
                     });
+                });
+
+            const expensesList = document.getElementById("expensesList");
+
+            function loadExpenses()
+            {
+                fetch("/expenses") //получает список с сервера
+                    .then(response => response.json())
+                    .then(expenses => {expensesList.replaceChildren();
+                        if (expenses.length === 0) {
+                            const row = document.createElement("tr");
+                            const cell = document.createElement("td");
+                            cell.colSpan = 5;
+                            cell.textContent = "Расходов пока нет";
+                            row.appendChild(cell);
+                            expensesList.appendChild(row);
+                        }
+
+                        expenses.forEach(expense => {
+                            const row = document.createElement("tr");
+                            for (const value of [expense.id, expense.amount, expense.category, expense.comment]) {
+                                const cell = document.createElement("td");
+                                cell.textContent = value;
+                                row.appendChild(cell);
+                            }
+
+                            const actionsCell = document.createElement("td");
+                            const updateButton = document.createElement("button");
+                            updateButton.textContent = "Изменить";
+                            updateButton.addEventListener("click", function () {
+                                amountInput.value = expense.amount;
+                                categoryInput.value = expense.category;
+                                commentInput.value = expense.comment;
+                                editingExpenseId = expense.id;
+                                addExpenseButton.textContent = "Сохранить значения";
+                            });
+                                        
+                            const deleteButton = document.createElement("button");
+                            deleteButton.textContent = "Удалить";
+                            deleteButton.addEventListener("click", function () {
+                                fetch("/expenses/" + expense.id, { method: "DELETE" })
+                                    .then(response => {
+                                        if (!response.ok) {
+                                            throw new Error("Не удалось удалить расход");
+                                        }
+
+                                        loadExpenses();
+                                    })
+                                    .catch(error => alert(error.message));
+                            });
+
+                            actionsCell.appendChild(deleteButton);
+                            actionsCell.appendChild(updateButton);
+                            row.appendChild(actionsCell);
+                            expensesList.appendChild(row);
+                        });
+                    })
+                    .catch (error => {
+                    alert("Не удалось загрузить расходы");
+                    alert(error);
+                    });
+            }
+            loadExpenses();
     </script>
 </body>
 </html>

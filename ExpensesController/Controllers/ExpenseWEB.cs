@@ -32,6 +32,44 @@ public class ExpensesController : ControllerBase
 
         return Ok(expense);
     }
+
+    [HttpDelete("{id:int}")]
+    public IActionResult Delete(int id)
+    {
+        var tracker = new ExpenseTrackerService();
+
+        var deleted = tracker.DeleteExpense(id);
+
+        if (!deleted)
+        {
+            return NotFound($"Расход с ID {id} не найден.");
+        }
+
+        return NoContent();
+    }
+
+    [HttpPut("{id:int}")]
+    public IActionResult Put(int id, [FromBody] CreateExpenseRequest request)
+    {
+        if (request.Amount <= 0)
+        {
+            return BadRequest("Сумма расхода должна быть больше нуля.");
+        }
+
+        var tracker = new ExpenseTrackerService();
+        var updated = tracker.UpdateExpense(
+            id,
+            request.Amount,
+            request.Category,
+            request.Comment);
+
+        if (!updated)
+        {
+            return NotFound($"Расход с {id} не найден.");
+        }
+
+        return NoContent();
+    }
 }
 
 public class CreateExpenseRequest
