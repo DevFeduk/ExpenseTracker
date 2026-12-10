@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -41,7 +41,9 @@
             padding: 8px;
             text-align: center;
         }
-
+        .expenses-table td button + button {
+            margin-left: 10px;
+        }
         .expense-form h2 {
             font-size: 32px;
         }
@@ -72,9 +74,13 @@
         <div class="button-row">
             <button id="addExpenseButton">Добавить расход</button>
         </div>
+        <div class="button-row">
+            <button id="cancelEditButton" hidden>Отмена</button>
+        </div>
+
 
     </div>
-    <h2>Список расходов</h2>
+    <h2>Таблица расходов</h2>
     <table class="expenses-table">
         <thead>
             <tr>
@@ -92,6 +98,7 @@
                 const categoryInput = document.getElementById("categoryInput");
                 const commentInput = document.getElementById("commentInput");
                 const addExpenseButton = document.getElementById("addExpenseButton");
+                const cancelEditButton = document.getElementById("cancelEditButton");
                 let editingExpenseId = null;
                 addExpenseButton.addEventListener("click", function () {
                     let url = "/expenses";
@@ -112,14 +119,18 @@
                         })
                     })
                     .then(response => {
-                    if (!response.ok)
-                    {
-                        throw new Error("Не удалось добавить расход");
-                    }
-                        if (method === "PUT") {
-                            return null;
-                    }
-                        return response.json();
+                            if (!response.ok) {
+                                if (method === "PUT") {
+                                    throw new Error("Не удалось изменить расход");
+                                }
+                                else {
+                                    throw new Error("Не удалось добавить расход");
+                                }
+                            }
+                            if (method === "PUT") {
+                                return null;
+                            }
+                         return response.json();
                     })
                         .then(expense => {
                             if (method === "PUT") {
@@ -129,6 +140,7 @@
                             }
                             editingExpenseId = null;
                             addExpenseButton.textContent = "Добавить расход";
+                            cancelEditButton.hidden = true;
 
                         amountInput.value = "";
                         categoryInput.value = "";
@@ -139,7 +151,14 @@
                         alert(error.message);
                     });
                 });
-
+            cancelEditButton.addEventListener("click", function () {
+                editingExpenseId = null;
+                addExpenseButton.textContent = "Добавить расход";
+                amountInput.value = "";
+                categoryInput.value = "";
+                commentInput.value = "";
+                cancelEditButton.hidden = true;
+            });
             const expensesList = document.getElementById("expensesList");
 
             function loadExpenses()
@@ -173,8 +192,9 @@
                                 commentInput.value = expense.comment;
                                 editingExpenseId = expense.id;
                                 addExpenseButton.textContent = "Сохранить значения";
+                                cancelEditButton.hidden = false;
                             });
-                                        
+
                             const deleteButton = document.createElement("button");
                             deleteButton.textContent = "Удалить";
                             deleteButton.addEventListener("click", function () {
@@ -183,7 +203,14 @@
                                         if (!response.ok) {
                                             throw new Error("Не удалось удалить расход");
                                         }
-
+                                        if (editingExpenseId === expense.id) {
+                                            editingExpenseId = null;
+                                            addExpenseButton.textContent = "Добавить расход";
+                                            amountInput.value = "";
+                                            categoryInput.value = "";
+                                            commentInput.value = "";
+                                            cancelEditButton.hidden = true;
+                                        }
                                         loadExpenses();
                                     })
                                     .catch(error => alert(error.message));
@@ -201,6 +228,8 @@
                     });
             }
             loadExpenses();
+
+
     </script>
 </body>
 </html>

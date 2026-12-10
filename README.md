@@ -1,28 +1,46 @@
-# Expense Tracker Console App
+# ExpenseTracker
 
-A console-based application for tracking personal expenses with persistent data storage. It allows users to manage their finances efficiently through a simple and intuitive command-line interface.
+A .NET 10 expense tracker with a console app, a local web app, and xUnit tests.
 
-## ✨ Features
+## Features
 
-- **Full CRUD Operations**: Add, view, update, and delete expense records.
-- **Data Persistence**: All data is automatically saved and loaded from a local `expenses.json` file.
-- **Search & Filtering**: Find specific expenses by ID or filter them by category.
-- **Input Validation**: Safe parsing of user input prevents application crashes on invalid data (e.g., letters instead of numbers).
-- **Statistics**: View total spending and the number of recorded transactions.
+- Add, list, update, and delete expenses in the console or browser.
+- Search by ID or category and view spending statistics in the console.
+- Store expenses in a local `expenses.json` file.
 
-## 🛠️ Tech Stack
+## Run
 
-- **Language**: C# 
-- **Framework**: .NET 10
-- **Libraries**: `System.Text.Json` (for serialization/deserialization), `LINQ` (for data querying)
-- **Version Control**: Git & GitHub
+Install the .NET 10 SDK. You can also open `ExpenseTracker.slnx` in Visual Studio.
 
-## 🚀 How to Run
+From the repository root, run the console app:
 
-1. Clone the repository or download the source code as a ZIP archive.
-2. Open ExpenseTracker.slnx in **Visual Studio**.
-3. Build the project and run it by pressing `F5` (or `Ctrl + F5` to run without debugging).
-4. Follow the on-screen menu prompts to manage your expenses.
+```powershell
+dotnet run --project ExpenseTracker/ExpenseTracker.csproj
+```
 
----
-*Built as a practical project to demonstrate core C# concepts, file I/O operations, and clean architecture principles.*
+Run the web app:
+
+```powershell
+dotnet run --project ExpensesController/ExpensesController.Web.csproj --launch-profile https
+```
+
+Open `https://localhost:7098/htmlpage.html`. The port is defined in `ExpensesController/Properties/launchSettings.json` and may differ with another launch profile.
+
+Run the tests:
+
+```powershell
+dotnet test ExpenseTracker.slnx
+```
+
+## API
+
+| Method | Route | Action |
+| --- | --- | --- |
+| GET | `/expenses` | List expenses |
+| POST | `/expenses` | Add an expense |
+| PUT | `/expenses/{id}` | Update an expense |
+| DELETE | `/expenses/{id}` | Delete an expense |
+
+POST and PUT accept JSON with `amount`, `category`, and `comment`. The amount must be greater than zero. The browser page sends these requests through `fetch`; the `.http` file is for manual API requests.
+
+Expenses are stored in `expenses.json` relative to the application's working directory.
