@@ -20,6 +20,10 @@ public class ExpensesController : ControllerBase
         {
             return BadRequest("Сумма расхода должна быть больше нуля.");
         }
+        if (string.IsNullOrWhiteSpace(request.Category))
+        {
+            return BadRequest("Введите категорию.");
+        }
 
         var tracker = new ExpenseTrackerService();
 
@@ -54,6 +58,11 @@ public class ExpensesController : ControllerBase
         if (request.Amount <= 0)
         {
             return BadRequest("Сумма расхода должна быть больше нуля.");
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Category))
+        {
+            return BadRequest("Введите категорию.");
         }
 
         var tracker = new ExpenseTrackerService();
