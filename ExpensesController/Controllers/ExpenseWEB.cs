@@ -8,11 +8,28 @@ namespace ExpenseTracker.Web.Controllers;
 public class ExpensesController : ControllerBase
 {
     [HttpGet]
-    public IReadOnlyList<Expense> Get()
+    public IReadOnlyList<Expense> Get([FromQuery] string? category)
     {
         var tracker = new ExpenseTrackerService();
-        return tracker.GetAllExpenses();
+        if (string.IsNullOrWhiteSpace(category))
+        {
+            return tracker.GetAllExpenses();
+        }
+        return tracker.GetExpensesByCategory(category);
     }
+
+    [HttpGet("{id:int}")]
+    public ActionResult<Expense> GetById(int id)
+    {
+        var tracker = new ExpenseTrackerService();
+        var expense = tracker.GetExpenseById(id);
+        if (expense == null)
+        {
+            return NotFound($"Расход с ID {id} не найден.");
+        }
+        return Ok(expense);
+    }
+
     [HttpPost]
     public ActionResult<Expense> Post([FromBody] CreateExpenseRequest request)
     {

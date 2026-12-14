@@ -3,6 +3,21 @@
     <File Path="README.md" />
     <Project Path="xUnit_AddExpense/ExpenseTracker.Test.csproj" Id="ed004e4c-d682-465a-a878-8013c2d03487" />
   </Folder>
+  <Folder Name="/Frontend/">
+    <File Path="frontend/package.json" />
+    <File Path="frontend/index.html" />
+    <File Path="frontend/vite.config.ts" />
+    <File Path="frontend/tsconfig.json" />
+  </Folder>
+  <Folder Name="/Frontend/src/">
+    <File Path="frontend/src/main.tsx" />
+    <File Path="frontend/src/App.tsx" />
+    <File Path="frontend/src/App.css" />
+    <File Path="frontend/src/index.css" />
+  </Folder>
+  <Folder Name="/Frontend/src/api/">
+    <File Path="frontend/src/api/expenses.ts" />
+  </Folder>
   <Project Path="ExpensesController/ExpensesController.Web.csproj" Id="71cf569d-1dd3-400c-8c20-e6f76ef49700" />
   <Project Path="ExpenseTracker/ExpenseTracker.csproj" />
 </Solution>

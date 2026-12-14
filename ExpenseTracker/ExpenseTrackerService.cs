@@ -263,6 +263,7 @@ namespace ExpenseList
         {
             return _expenses;
         }
+
         public bool DeleteExpense(int id)
         {
             var expense = _expenses.FirstOrDefault(e => e.Id == id);
@@ -294,6 +295,24 @@ namespace ExpenseList
             expense.Comment = comment;
             SaveJson();
             return true;
+        }
+
+        public IReadOnlyList<Expense> GetExpensesByCategory(string category)
+        {
+            List<Expense> findcategory = new();
+            foreach (var c in _expenses)
+            {
+                if (c.Category.ToLower() == category.ToLower())
+                {
+                    findcategory.Add(c);
+                }
+            }
+            return findcategory;
+        }
+
+        public Expense? GetExpenseById(int id)
+        {
+            return _expenses.FirstOrDefault(i => i.Id == id);
         }
     }
 }
