@@ -174,6 +174,7 @@ function App() {
           <input
             id="comment"
             type="text"
+            autoComplete="off"
             value={comment}
             onChange={(event) =>
               setComment(capitalizeFirst(event.target.value))
