@@ -5,7 +5,6 @@ A .NET 10 expense tracker with a console app, an ASP.NET Core API, a React + Typ
 ## Features
 
 - Add, list, update, and delete expenses in the console or browser.
-- Search by ID or category and view spending statistics in the console.
 - Store expenses in a local `expenses.json` file.
 
 ## Run
