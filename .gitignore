@@ -3,3 +3,8 @@ obj/
 .vs/
 frontend/node_modules/
 ExpensesController/wwwroot/app/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.Backup.tmp
