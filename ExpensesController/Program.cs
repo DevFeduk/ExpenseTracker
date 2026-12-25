@@ -15,6 +15,12 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ExpenseDbContext>();
+    db.Database.Migrate();
+}
+
 if (args.Contains("--import-json"))
 {
     using var scope = app.Services.CreateScope();

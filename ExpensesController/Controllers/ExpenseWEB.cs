@@ -7,22 +7,27 @@ namespace ExpenseTracker.Web.Controllers;
 [Route("expenses")]
 public class ExpensesController : ControllerBase
 {
+    private readonly ExpenseDbService _DbService;
+
+    public ExpensesController (ExpenseDbService db)
+    {
+        _DbService = db;
+    }
+
     [HttpGet]
     public IReadOnlyList<Expense> Get([FromQuery] string? category)
     {
-        var tracker = new ExpenseTrackerService();
         if (string.IsNullOrWhiteSpace(category))
         {
-            return tracker.GetAllExpenses();
+            return _DbService.GetAllExpenses();
         }
-        return tracker.GetExpensesByCategory(category);
+        return  _DbService.GetExpensesByCategory(category);
     }
 
     [HttpGet("{id:int}")]
     public ActionResult<Expense> GetById(int id)
     {
-        var tracker = new ExpenseTrackerService();
-        var expense = tracker.GetExpenseById(id);
+        var expense = _DbService.GetExpenseById(id);
         if (expense == null)
         {
             return NotFound($"Расход с ID {id} не найден.");
@@ -42,14 +47,10 @@ public class ExpensesController : ControllerBase
             return BadRequest("Введите категорию.");
         }
 
-        var tracker = new ExpenseTrackerService();
-
-        var expense = tracker.AddExpense(
+        var expense = _DbService.AddExpense(
             request.Amount,
             request.Category,
             request.Comment);
-
-        tracker.SaveJson();
 
         return Ok(expense);
     }
@@ -57,9 +58,8 @@ public class ExpensesController : ControllerBase
     [HttpDelete("{id:int}")]
     public IActionResult Delete(int id)
     {
-        var tracker = new ExpenseTrackerService();
 
-        var deleted = tracker.DeleteExpense(id);
+        var deleted =  _DbService.DeleteExpense(id);
 
         if (!deleted)
         {
@@ -82,8 +82,7 @@ public class ExpensesController : ControllerBase
             return BadRequest("Введите категорию.");
         }
 
-        var tracker = new ExpenseTrackerService();
-        var updated = tracker.UpdateExpense(
+        var updated = _DbService.UpdateExpense(
             id,
             request.Amount,
             request.Category,

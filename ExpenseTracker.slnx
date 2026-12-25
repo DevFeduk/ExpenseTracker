@@ -1,7 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
-    <Project Path="xUnit_AddExpense/ExpenseTracker.Test.csproj" Id="ed004e4c-d682-465a-a878-8013c2d03487" />
   </Folder>
   <Folder Name="/Frontend/">
     <File Path="frontend/package.json" />
@@ -19,5 +18,4 @@
     <File Path="frontend/src/api/expenses.ts" />
   </Folder>
   <Project Path="ExpensesController/ExpensesController.Web.csproj" Id="71cf569d-1dd3-400c-8c20-e6f76ef49700" />
-  <Project Path="ExpenseTracker/ExpenseTracker.csproj" />
 </Solution>
