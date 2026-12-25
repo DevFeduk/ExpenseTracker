@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDbContext<ExpenseDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Expenses")));
+builder.Services.AddScoped<ExpenseDbService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 

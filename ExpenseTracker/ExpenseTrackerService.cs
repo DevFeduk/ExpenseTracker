@@ -29,7 +29,7 @@ namespace ExpenseList
             {
                 Console.WriteLine("Добро пожаловать! Список расходов пуст.");
                 Console.WriteLine("Используйте пункт меню 'Добавить расход', чтобы начать учет.");
-                _expenses = new List<Expense>();
+                _expenses = [];
             }
         }
 
@@ -143,7 +143,7 @@ namespace ExpenseList
         }
 
         //--- Добавление нового расхода ---
-        public Expense AddExpense(decimal amount, string category, string comment)
+        public Expense AddExpense(decimal amount, string category, string? comment)
         {
             if (amount <= 0)
             {
@@ -279,7 +279,7 @@ namespace ExpenseList
         public bool UpdateExpense(int id,
             decimal amount,
             string category,
-            string comment)
+            string? comment)
         {
             if (amount <= 0)
             {
