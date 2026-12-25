@@ -25,5 +25,3 @@ The React source is in `frontend/`. Its build output is served by ASP.NET Core f
 ## Data
 
 The application reads and writes `ExpensesController/expenses.db`. `ExpensesController/expenses.json` remains as a legacy one-time import source; normal API requests use SQLite. Local database files are ignored by Git.
-
-The separate console learning application and its xUnit tests live in the `ExpenseTracker.Console` repository.
