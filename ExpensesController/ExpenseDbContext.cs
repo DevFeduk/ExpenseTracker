@@ -12,4 +12,4 @@ public class ExpenseDbContext : DbContext
     public DbSet<Expense> Expenses => Set<Expense>();
 }
 //Expense — тип одной записи,
-//Expenses — набор таких записей, с которым EF Core будет работать как с таблицей.
+//Expenses — набор таких записей, с которым EntityFrameworkCore будет работать как с таблицей.

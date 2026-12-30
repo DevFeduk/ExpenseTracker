@@ -15,13 +15,18 @@ public class ExpensesController : ControllerBase
     }
 
     [HttpGet]
-    public IReadOnlyList<Expense> Get([FromQuery] string? category)
+    public ActionResult<IReadOnlyList<Expense>> Get([FromQuery] string? category, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
     {
+        if (page < 1 || pageSize < 1)
+        {
+            return BadRequest("Номер страницы и размер страницы должны быть больше нуля.");
+        }
+
         if (string.IsNullOrWhiteSpace(category))
         {
-            return _DbService.GetAllExpenses();
+            return Ok(_DbService.GetPage(page, pageSize));
         }
-        return  _DbService.GetExpensesByCategory(category);
+        return Ok(_DbService.GetExpensesByCategory(category,page,pageSize));
     }
 
     [HttpGet("{id:int}")]

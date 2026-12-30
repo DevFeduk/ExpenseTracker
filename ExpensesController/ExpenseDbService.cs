@@ -14,11 +14,22 @@ namespace ExpenseList
             return _db.Expenses.ToList();
         }
 
+        public IReadOnlyList<Expense> GetPage(int page, int pageSize)
+        {
+            var pageFiltered = _db.Expenses
+                .OrderBy(e => e.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize);
+
+            return pageFiltered.ToList();
+        }
+
+        //Добавление расхода
         public Expense AddExpense(decimal amount, string category, string? comment)
         {
             if (amount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(amount), "Сумма расхода должна быть больше нуля.");
+                throw new ArgumentOutOfRangeException(nameof(amount), "Сумма расхода должна быть больше нуля.");//исключение передали аргумент со значением вне допустимого диапазона
             }
             var expense = new Expense
             {
@@ -35,13 +46,21 @@ namespace ExpenseList
         {
             return _db.Expenses.FirstOrDefault(i => i.Id == id);
         }
-        public IReadOnlyList<Expense> GetExpensesByCategory(string category)
+
+        //Фильтр по категории расхода
+        public IReadOnlyList<Expense> GetExpensesByCategory(string category, int page, int pageSize)
         {
             var all = GetAllExpenses();
             var filtered = all.Where(e => string.Equals(e.Category, category, StringComparison.OrdinalIgnoreCase));
+            var filteredByPage = filtered
+                .OrderBy(e => e.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize);
 
-            return filtered.ToList();
+            return filteredByPage.ToList();
         }
+
+        //Обновление расхода
         public bool UpdateExpense(int id,decimal amount,string category,string? comment)
         {
             if (amount <= 0)
@@ -59,6 +78,8 @@ namespace ExpenseList
             _db.SaveChanges();
             return true;
         }
+
+        //Удаление расхода
         public bool DeleteExpense(int id)
         {
             var expense = _db.Expenses.FirstOrDefault(e => e.Id == id);

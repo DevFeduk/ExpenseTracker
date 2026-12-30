@@ -20,13 +20,24 @@ Content-Type: application/json
 }
 
 ###
-DELETE {{host}}/expenses/expenses.id
-Content-Type: application/json
-
-###
-GET {{host}}/expenses
+Get {{host}}/expenses?page=1&pageSize=2
 Accept: application/json
 
 ###
-PUT {{host}}/expenses/4
-Content-Type: application/json
+Get {{host}}/expenses?page=2&pageSize=2
+Accept: application/json
+
+###
+GET {{host}}/expenses?category=Транспорт&page=1&pageSize=2
+Accept: application/json
+
+###
+GET {{host}}/expenses?category=Еда&page=1&pageSize=1
+Accept: application/json
+
+###
+GET {{host}}/expenses?category=Еда&page=2&pageSize=1
+Accept: application/json
+
+
+
