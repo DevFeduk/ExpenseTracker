@@ -37,6 +37,7 @@ function App() {
   const [status, setStatus] = useState<Status>(null);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [isDarkTheme, setIsDarkTheme] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -144,7 +145,17 @@ function App() {
   const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   return (
-    <main className="page">
+    <main className={`page ${isDarkTheme ? "page--dark" : "page--light"}`}>
+      <div className="theme-toggle-row">
+        <button
+          className="action-button theme-toggle"
+          type="button"
+          onClick={() => setIsDarkTheme((current) => !current)}
+          aria-label={`Переключить на ${isDarkTheme ? "светлую" : "тёмную"} тему`}
+        >
+          {isDarkTheme ? "Светлая тема" : "Тёмная тема"}
+        </button>
+      </div>
       <form className="expense-form" onSubmit={handleSubmit} noValidate>
         <h1>Введите данные</h1>
         <div className="field">
